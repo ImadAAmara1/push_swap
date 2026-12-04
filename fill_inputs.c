@@ -30,6 +30,11 @@ int	fill_inputs(int ac, char *av[], t_data *data)
 	while (i < ac)
 	{
 		split = ft_split(av[i], 32);
+		if (!split)
+		{
+			free(data->inputs);
+			return (1);
+		}
 		returnedvalue = parse_split(split, data, &k);
 		if (returnedvalue != 0)
 		{

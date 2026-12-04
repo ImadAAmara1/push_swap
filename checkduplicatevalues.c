@@ -24,7 +24,10 @@ int	checkduplicatevalues(t_data *data)
 		while (j < data->size)
 		{
 			if (data->inputs[i] == data->inputs[j])
+			{
+				free(data->inputs);
 				return (1);
+			}
 			j++;
 		}
 		i++;
