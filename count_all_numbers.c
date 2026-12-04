@@ -14,8 +14,8 @@
 
 int	count_all_numbers(int ac, char *av[], int index)
 {
-	int i;
-	int total;
+	int	i;
+	int	total;
 
 	i = index;
 	total = 0;

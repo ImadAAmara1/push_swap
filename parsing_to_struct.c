@@ -54,9 +54,7 @@ int	parsing_to_struct(int ac, char *av[], t_data *data)
 			data->strategy = 4;
 		}
 		else if (ft_strcmp(av[i], "--bench") == 0)
-		{
 			data->bench = 1;
-		}
 		else
 			break ;
 		i++;

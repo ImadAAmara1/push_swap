@@ -1,5 +1,22 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: imamara <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/04 13:49:24 by imamara           #+#    #+#             */
+/*   Updated: 2026/12/04 13:49:27 by imamara          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
-#include <stdio.h>
+
+int	handle_error(void)
+{
+	write(2, "Error\n", 6);
+	return (0);
+}
 
 void	initialized_data(t_data *data)
 {
@@ -12,34 +29,19 @@ void	initialized_data(t_data *data)
 
 int	main(int ac, char *av[])
 {
-	t_data data;
-	int parsing_result;
-	int returnfill;
-	int i;
+	t_data	data;
+	int		parsing_result;
+	int		returnfill;
 
 	initialized_data(&data);
 	parsing_result = parsing_to_struct(ac, av, &data);
-	if (parsing_result != 0)
+	if (parsing_result == 1)
+		return (handle_error());
+	else if (parsing_result == 2)
 	{
-		write(2,"Error\n",6);
-		return (0);
 	}
-	printf("Strategy = %d\n", data.strategy);
-	printf("Bench = %d\n", data.bench);
-	printf("Index = %d\n", data.index);
-	printf("Returned value = %d\n", parsing_result);
-
 	returnfill = fill_inputs(ac, av, &data);
-
-	printf("Inputs = %p\n", data.inputs);
-	printf("Size = %d\n", data.size);
-	printf("Returned values of fillInputs = %d\n", returnfill);
-
-	i = 0;
-	while (i < data.size)
-	{
-		printf("%d\n", data.inputs[i]);
-		i++;
-	}
+	if (returnfill != 0)
+		return (handle_error());
 	return (0);
 }

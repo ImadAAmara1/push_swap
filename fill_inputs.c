@@ -16,8 +16,8 @@ int	fill_inputs(int ac, char *av[], t_data *data)
 {
 	int		i;
 	char	**split;
-	int		k;
 	int		returnedvalue;
+	int		k;
 
 	data->size = count_all_numbers(ac, av, data->index);
 	if (data->size == -1)
@@ -32,7 +32,10 @@ int	fill_inputs(int ac, char *av[], t_data *data)
 		split = ft_split(av[i], 32);
 		returnedvalue = parse_split(split, data, &k);
 		if (returnedvalue != 0)
+		{
+			free(data->inputs);
 			return (1);
+		}
 		i++;
 	}
 	return (0);
