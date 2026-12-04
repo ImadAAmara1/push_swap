@@ -32,6 +32,7 @@ int	main(int ac, char *av[])
 	t_data	data;
 	int		parsing_result;
 	int		returnfill;
+	int		returncheck;
 
 	initialized_data(&data);
 	parsing_result = parsing_to_struct(ac, av, &data);
@@ -42,6 +43,9 @@ int	main(int ac, char *av[])
 	}
 	returnfill = fill_inputs(ac, av, &data);
 	if (returnfill != 0)
+		return (handle_error());
+	returncheck = checkduplicatevalues(&data);
+	if (returncheck != 0)
 		return (handle_error());
 	return (0);
 }

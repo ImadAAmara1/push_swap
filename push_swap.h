@@ -35,5 +35,6 @@ int		count_all_numbers(int ac, char *av[], int index);
 int		fill_inputs(int ac, char *av[], t_data *data);
 void	free_split(char **tab);
 int		parse_split(char **split, t_data *data, int *k);
+int		checkduplicatevalues(t_data *data);
 
 #endif
