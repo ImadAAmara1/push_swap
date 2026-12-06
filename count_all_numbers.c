@@ -16,14 +16,16 @@ int	count_all_numbers(int ac, char *av[], int index)
 {
 	int	i;
 	int	total;
+	int	counter;
 
 	i = index;
 	total = 0;
 	while (i < ac)
 	{
-		total += wordscounter(av[i], 32);
-		if (wordscounter(av[i], 32) == 0)
+		counter = wordscounter(av[i], 32);
+		if (counter == 0)
 			return (-1);
+		total += counter;
 		i++;
 	}
 	if (total == 0)

@@ -12,10 +12,10 @@
 
 #include "push_swap.h"
 
-int	handle_error(void)
+void	handle_error(void)
 {
 	write(2, "Error\n", 6);
-	return (1);
+	exit(1);
 }
 
 void	initialized_data(t_data *data)
@@ -39,13 +39,13 @@ int	main(int ac, char *av[])
 	initialized_data(&data);
 	parsing_result = parsing_to_struct(ac, av, &data);
 	if (parsing_result == 1)
-		return (handle_error());
+		handle_error();
 	returnfill = fill_inputs(ac, av, &data);
 	if (returnfill != 0)
-		return (handle_error());
+		handle_error();
 	returncheck = checkduplicatevalues(&data);
 	if (returncheck != 0)
-		return (handle_error());
+		handle_error();
 	free(data.inputs);
 	return (0);
 }
