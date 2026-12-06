@@ -48,7 +48,7 @@ int	main(int ac, char *av[])
 	returncheck = checkduplicatevalues(&data);
 	if (returncheck != 0)
 		handle_error();
-	fill_struct_a(&data, struct_a);
-	printf("%d\n", struct_a->content);
+	struct_a = NULL;
+	fill_struct_a(&data, &struct_a);
 	return (0);
 }

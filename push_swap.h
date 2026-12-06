@@ -44,6 +44,6 @@ int						parse_split(char **split, t_data *data, int *k);
 int						checkduplicatevalues(t_data *data);
 t_struct_a				*newstruct(int *content, t_data *data);
 void					ft_lstadd_back(t_struct_a **lst, t_struct_a *new);
-void					fill_struct_a(t_data *data, t_struct_a struct_a);
+void					fill_struct_a(t_data *data, t_struct_a **struct_a);
 
 #endif

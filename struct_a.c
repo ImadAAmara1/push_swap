@@ -51,8 +51,14 @@ void	ft_lstadd_back(t_struct_a **lst, t_struct_a *new)
 	}
 }
 
-void	fill_struct_a(t_data *data, t_struct_a *struct_a)
+void	fill_struct_a(t_data *data, t_struct_a **struct_a)
 {
-	*struct_a = NULL;
-	ft_lstadd_back(&struct_a, newstruct(data->inputs[0], data));
+	int	i;
+	
+	i = 0;
+	while (i < data->size)
+	{
+		ft_lstadd_back(struct_a, newstruct(&data->inputs[i], data));
+		i++;
+	}
 }
