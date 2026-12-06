@@ -12,7 +12,7 @@
 
 #include <stdlib.h>
 
-void	ft_free(char **s, size_t index)
+static void	ft_free(char **s, size_t index)
 {
 	size_t	i;
 
@@ -25,7 +25,7 @@ void	ft_free(char **s, size_t index)
 	free(s);
 }
 
-size_t	ft_strlen(char *s)
+static size_t	ft_strlen(char *s)
 {
 	size_t	i;
 
@@ -35,7 +35,7 @@ size_t	ft_strlen(char *s)
 	return (i);
 }
 
-char	*ft_substr(char *s, size_t start, size_t len)
+static char	*ft_substr(char *s, size_t start, size_t len)
 {
 	char	*substring;
 	size_t	size;

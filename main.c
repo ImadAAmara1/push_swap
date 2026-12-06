@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
 
 void	handle_error(void)
 {
@@ -29,10 +30,11 @@ void	initialized_data(t_data *data)
 
 int	main(int ac, char *av[])
 {
-	t_data	data;
-	int		parsing_result;
-	int		returnfill;
-	int		returncheck;
+	t_data		data;
+	t_struct_a	*struct_a;
+	int			parsing_result;
+	int			returnfill;
+	int			returncheck;
 
 	if (av[1] == NULL)
 		return (0);
@@ -46,6 +48,7 @@ int	main(int ac, char *av[])
 	returncheck = checkduplicatevalues(&data);
 	if (returncheck != 0)
 		handle_error();
-	free(data.inputs);
+	fill_struct_a(&data, struct_a);
+	printf("%d\n", struct_a->content);
 	return (0);
 }
