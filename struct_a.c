@@ -12,24 +12,21 @@
 
 #include "push_swap.h"
 
-t_struct_a	*newstruct(int *content, t_data *data)
+t_struct	*newstruct(int *content)
 {
-	t_struct_a	*new;
+	t_struct	*new;
 
-	new = (t_struct_a *)malloc(sizeof(t_struct_a));
+	new = (t_struct *)malloc(sizeof(t_struct));
 	if (!new)
-	{
-		free(data->inputs);
 		return (NULL);
-	}
 	new->content = content;
 	new->next = NULL;
 	return (new);
 }
 
-void	ft_lstadd_back(t_struct_a **lst, t_struct_a *new)
+void	ft_lstadd_back(t_struct **lst, t_struct *new)
 {
-	t_struct_a	*curr;
+	t_struct	*curr;
 
 	if (!lst || !new)
 		return ;
@@ -51,14 +48,31 @@ void	ft_lstadd_back(t_struct_a **lst, t_struct_a *new)
 	}
 }
 
-void	fill_struct_a(t_data *data, t_struct_a **struct_a)
+int	fill_struct_a(t_data *data, t_struct **struct_a)
 {
-	int	i;
-	
+	int			i;
+	t_struct	*new;
+	t_struct	*curr;
+	t_struct	*tmp;
+
 	i = 0;
 	while (i < data->size)
 	{
-		ft_lstadd_back(struct_a, newstruct(&data->inputs[i], data));
+		new = newstruct(&data->inputs[i]);
+		if (!new)
+		{
+			curr = *struct_a;
+			while (curr)
+			{
+				tmp = curr->next;
+				free(curr);
+				curr = tmp;
+			}
+			*struct_a = NULL;
+			return (1);
+		}
+		ft_lstadd_back(struct_a, new);
 		i++;
 	}
+	return (0);
 }

@@ -31,10 +31,12 @@ void	initialized_data(t_data *data)
 int	main(int ac, char *av[])
 {
 	t_data		data;
-	t_struct_a	*struct_a;
+	t_struct	*struct_a;
+	t_struct	*struct_b;
 	int			parsing_result;
 	int			returnfill;
 	int			returncheck;
+	int			return_struct_a;
 
 	if (av[1] == NULL)
 		return (0);
@@ -49,6 +51,15 @@ int	main(int ac, char *av[])
 	if (returncheck != 0)
 		handle_error();
 	struct_a = NULL;
-	fill_struct_a(&data, &struct_a);
+	return_struct_a = fill_struct_a(&data, &struct_a);
+	if (return_struct_a == 1)
+	{
+		free(data.inputs);
+		handle_error();
+	}
+	struct_b = NULL;
+	pb(&struct_a, &struct_b);
+	printf("%d\n", *(struct_b->content));
+	printf("%d\n", *(struct_a->content));
 	return (0);
 }
