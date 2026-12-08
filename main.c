@@ -37,6 +37,7 @@ int	main(int ac, char *av[])
 	int			returnfill;
 	int			returncheck;
 	int			return_struct_a;
+	float		disorder1;
 
 	if (av[1] == NULL)
 		return (0);
@@ -58,8 +59,7 @@ int	main(int ac, char *av[])
 		handle_error();
 	}
 	struct_b = NULL;
-	pb(&struct_a, &struct_b);
-	printf("%d\n", *(struct_b->content));
-	printf("%d\n", *(struct_a->content));
+	disorder1 = disorder(&data);
+	printf("%f\n", disorder1);
 	return (0);
 }

@@ -17,3 +17,15 @@ void	ss(t_struct **a, t_struct **b)
 	sa(a);
 	sb(b);
 }
+
+void	rr(t_struct **a, t_struct **b)
+{
+	ra(a);
+	rb(b);
+}
+
+void	rrr(t_struct **a, t_struct **b)
+{
+	rra(a);
+	rrb(b);
+}

@@ -21,11 +21,11 @@ static int	checksize(t_struct *head)
 	{
 		head = head->next;
 		size++;
-		if (size == 1)
-			return (1);
-		else if (size >= 2)
+		if (size >= 2)
 			return (2);
 	}
+	if (size == 1)
+		return (1);
 	return (0);
 }
 
@@ -39,7 +39,7 @@ void	sb(t_struct **head)
 	if (!head)
 		return ;
 	size = checksize(*head);
-	if (size == 1)
+	if (size == 0 || size == 1)
 		return ;
 	curr = *head;
 	tmp1 = curr->next;
@@ -70,4 +70,60 @@ void	pb(t_struct **head_a, t_struct **head_b)
 	tmp = curr->next;
 	add_front(head_b, *head_a);
 	*head_a = tmp;
+}
+
+void	rb(t_struct **head)
+{
+	t_struct	*curr;
+	t_struct	*tmp;
+	t_struct	*tmp1;
+	int			size;
+
+	if (!head)
+		return ;
+	size = checksize(*head);
+	if (size == 0 || size == 1)
+		return ;
+	curr = *head;
+	tmp = curr->next;
+	tmp1 = *head;
+	while (curr)
+	{
+		if (curr->next == NULL)
+		{
+			curr->next = *head;
+			*head = tmp;
+			tmp1->next = NULL;
+			return ;
+		}
+		curr = curr->next;
+	}
+}
+
+void	rrb(t_struct **head)
+{
+	t_struct	*curr;
+	t_struct	*tmp;
+	t_struct	*tmp1;
+	int			size;
+
+	if (!head)
+		return ;
+	size = checksize(*head);
+	if (size == 0 || size == 1)
+		return ;
+	curr = *head;
+	tmp = *head;
+	while (curr)
+	{
+		if (curr->next == NULL)
+		{
+			*head = curr;
+			curr->next = tmp;
+			tmp1->next = NULL;
+			return ;
+		}
+		tmp1 = curr;
+		curr = curr->next;
+	}
 }

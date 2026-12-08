@@ -50,5 +50,11 @@ void				sb(t_struct **head);
 void				ss(t_struct **a, t_struct **b);
 void				pa(t_struct **head_a, t_struct **head_b);
 void				pb(t_struct **head_a, t_struct **head_b);
+void				ra(t_struct **head);
+void				rb(t_struct **head);
+void				rr(t_struct **a, t_struct **b);
+void				rra(t_struct **head);
+void				rrb(t_struct **head);
+float				disorder(t_data *data);
 
 #endif
