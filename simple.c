@@ -13,7 +13,7 @@
 #include "push_swap.h"
 #include <stdio.h>
 
-int	ft_stack_size(t_struct *a)
+static int	ft_stack_size(t_struct *a)
 {
 	int	size;
 
@@ -28,7 +28,7 @@ int	ft_stack_size(t_struct *a)
 	return (size);
 }
 
-int	ft_index(t_struct *a, t_struct *min)
+static int	ft_index(t_struct *a, t_struct *min)
 {
 	int	index;
 
@@ -43,47 +43,59 @@ int	ft_index(t_struct *a, t_struct *min)
 	return (index);
 }
 
-void	simple(t_struct **a, t_struct **b)
+static t_struct	*ft_min(t_struct **a)
 {
 	t_struct	*curr;
 	t_struct	*min;
+
+	curr = *a;
+	min = *a;
+	while (curr)
+	{
+		if (*(curr->content) < *(min->content))
+			min = curr;
+		curr = curr->next;
+	}
+	return (min);
+}
+
+static void	ft_clean(t_struct **a, t_struct *min)
+{
 	int			index;
 	int			size;
 	int			i;
-	
+
+	size = ft_stack_size(*a);
+	index = ft_index(*a, min);
+	i = 0;
+	if (index <= size / 2)
+	{
+		while (i < index)
+		{
+			ra(a);
+			i++;
+		}
+	}
+	else
+	{
+		while (i < (size - index))
+		{
+			rra(a);
+			i++;
+		}
+	}
+}
+
+void	simple(t_struct **a, t_struct **b)
+{
+	t_struct	*min;
+
 	while (*a)
 	{
-		curr = *a;
-		min = *a;
-		while (curr)
-		{
-			if (*(curr->content) < *(min->content))
-				min = curr;
-			curr = curr->next;
-		}
-		size = ft_stack_size(*a);
-		index = ft_index(*a, min);
-		i = 0;
-		if (index <= size / 2)
-		{
-			while (i < index)
-			{
-				ra(a);
-				i++;
-			}
-		}
-		else
-		{
-			while (i < (size - index))
-			{
-				rra(a);
-				i++;
-			}
-		}
+		min = ft_min(a);
+		ft_clean(a, min);
 		pb(a, b);
 	}
 	while (*b)
-	{
 		pa(a, b);
-	}
 }
