@@ -55,6 +55,7 @@ void				rb(t_struct **head);
 void				rr(t_struct **a, t_struct **b);
 void				rra(t_struct **head);
 void				rrb(t_struct **head);
-float				disorder(t_data *data);
+double				disorder(t_data *data);
+void				simple(t_struct **a, t_struct **b);
 
 #endif

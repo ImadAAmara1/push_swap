@@ -28,6 +28,14 @@ void	initialized_data(t_data *data)
 	data->size = 0;
 }
 
+// ./push_swap
+// ./push_swap --simple --bench
+
+// ./push_swap --simple --medium
+//.push_swap --bench --bench --simple
+//.push_swap 4 24 62 1 --simple
+// .push_swap 4 24 62 1 --bench
+
 int	main(int ac, char *av[])
 {
 	t_data		data;
@@ -37,7 +45,6 @@ int	main(int ac, char *av[])
 	int			returnfill;
 	int			returncheck;
 	int			return_struct_a;
-	float		disorder1;
 
 	if (av[1] == NULL)
 		return (0);
@@ -59,7 +66,16 @@ int	main(int ac, char *av[])
 		handle_error();
 	}
 	struct_b = NULL;
-	disorder1 = disorder(&data);
-	printf("%f\n", disorder1);
+	simple(&struct_a, &struct_b);
+	while (struct_a)
+	{
+		printf("a == %d\n", *(struct_a->content));
+		struct_a = struct_a->next;
+	}
+	while (struct_b)
+	{
+		printf("b == %d\n", *(struct_b->content));
+		struct_b = struct_b->next;
+	}
 	return (0);
 }

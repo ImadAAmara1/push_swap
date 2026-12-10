@@ -11,11 +11,79 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
 
-void	simple(t_struct **a)
+int	ft_stack_size(t_struct *a)
 {
-    // 12 134 534 562 1435 560 -1235 34 
-    // 
+	int	size;
 
-    // if 134 > 12 => sa(a); 
+	size = 0;
+	if (!a)
+		return (0);
+	while (a)
+	{
+		size++;
+		a = a->next;
+	}
+	return (size);
+}
+
+int	ft_index(t_struct *a, t_struct *min)
+{
+	int	index;
+
+	if (!a)
+		return (-1);
+	index = 0;
+	while (a != min)
+	{
+		index++;
+		a = a->next;
+	}
+	return (index);
+}
+
+void	simple(t_struct **a, t_struct **b)
+{
+	t_struct	*curr;
+	t_struct	*min;
+	int			index;
+	int			size;
+	int			i;
+	
+	while (*a)
+	{
+		curr = *a;
+		min = *a;
+		while (curr)
+		{
+			if (*(curr->content) < *(min->content))
+				min = curr;
+			curr = curr->next;
+		}
+		size = ft_stack_size(*a);
+		index = ft_index(*a, min);
+		i = 0;
+		if (index <= size / 2)
+		{
+			while (i < index)
+			{
+				ra(a);
+				i++;
+			}
+		}
+		else
+		{
+			while (i < (size - index))
+			{
+				rra(a);
+				i++;
+			}
+		}
+		pb(a, b);
+	}
+	while (*b)
+	{
+		pa(a, b);
+	}
 }

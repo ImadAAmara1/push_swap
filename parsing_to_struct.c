@@ -32,7 +32,7 @@ int	parsing_to_struct(int ac, char *av[], t_data *data)
 		if (ft_strcmp(av[i], "--simple") == 0)
 		{
 			if (data->strategy != 0)
-				return (1);
+				return (1);// --simple --medium =>  1 -> error 
 			data->strategy = 1;
 		}
 		else if (ft_strcmp(av[i], "--medium") == 0)
@@ -56,7 +56,7 @@ int	parsing_to_struct(int ac, char *av[], t_data *data)
 		else if (ft_strcmp(av[i], "--bench") == 0)
 		{
 			if (data->bench != 0)
-				return (1);
+				return (1); // --bench --bench = > error 
 			data->bench = 1;
 		}
 		else
@@ -65,7 +65,7 @@ int	parsing_to_struct(int ac, char *av[], t_data *data)
 	}
 	if (data->strategy == 0)
 		data->strategy = 4;
-	data->index = i;
+	data->index = i;/// --simple --bench 
 	if (av[data->index] == NULL)
 		return (1);
 	return (0);
