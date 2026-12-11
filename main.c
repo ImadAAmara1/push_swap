@@ -66,7 +66,7 @@ int	main(int ac, char *av[])
 		handle_error();
 	}
 	struct_b = NULL;
-	simple(&struct_a, &struct_b);
+	medium(&struct_a, &struct_b);
 	while (struct_a)
 	{
 		printf("a == %d\n", *(struct_a->content));

@@ -29,6 +29,7 @@ typedef struct s_data
 typedef struct s_struct
 {
 	int				*content;
+	int				rank;
 	struct s_struct	*next;
 }					t_struct;
 
@@ -57,5 +58,6 @@ void				rra(t_struct **head);
 void				rrb(t_struct **head);
 double				disorder(t_data *data);
 void				simple(t_struct **a, t_struct **b);
+void				medium(t_struct **a, t_struct **b);
 
 #endif

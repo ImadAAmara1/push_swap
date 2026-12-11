@@ -20,6 +20,7 @@ t_struct	*newstruct(int *content)
 	if (!new)
 		return (NULL);
 	new->content = content;
+	new->rank = -1;
 	new->next = NULL;
 	return (new);
 }
