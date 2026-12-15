@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-t_struct	*newstruct(int *content)
+static t_struct	*newstruct(int *content)
 {
 	t_struct	*new;
 
@@ -25,7 +25,7 @@ t_struct	*newstruct(int *content)
 	return (new);
 }
 
-void	ft_lstadd_back(t_struct **lst, t_struct *new)
+static void	ft_lstadd_back(t_struct **lst, t_struct *new)
 {
 	t_struct	*curr;
 

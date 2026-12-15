@@ -13,21 +13,6 @@
 #include "push_swap.h"
 #include <stdio.h>
 
-static int	ft_stack_size(t_struct *a)
-{
-	int	size;
-
-	size = 0;
-	if (!a)
-		return (0);
-	while (a)
-	{
-		size++;
-		a = a->next;
-	}
-	return (size);
-}
-
 static int	ft_index(t_struct *a, t_struct *min)
 {
 	int	index;
@@ -61,11 +46,11 @@ static t_struct	*ft_min(t_struct **a)
 
 static void	ft_clean(t_struct **a, t_struct *min)
 {
-	int			index;
-	int			size;
-	int			i;
+	int	index;
+	int	size;
+	int	i;
 
-	size = ft_stack_size(*a);
+	size = struct_size(*a);
 	index = ft_index(*a, min);
 	i = 0;
 	if (index <= size / 2)
@@ -73,6 +58,7 @@ static void	ft_clean(t_struct **a, t_struct *min)
 		while (i < index)
 		{
 			ra(a);
+			print_operations("ra");
 			i++;
 		}
 	}
@@ -81,6 +67,7 @@ static void	ft_clean(t_struct **a, t_struct *min)
 		while (i < (size - index))
 		{
 			rra(a);
+			print_operations("rra");
 			i++;
 		}
 	}
@@ -95,7 +82,11 @@ void	simple(t_struct **a, t_struct **b)
 		min = ft_min(a);
 		ft_clean(a, min);
 		pb(a, b);
+		print_operations("pb");
 	}
 	while (*b)
+	{
 		pa(a, b);
+		print_operations("pa");
+	}
 }

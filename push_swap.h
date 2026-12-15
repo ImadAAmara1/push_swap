@@ -34,17 +34,14 @@ typedef struct s_struct
 }					t_struct;
 
 int					parsing_to_struct(int ac, char *av[], t_data *data);
-int					ft_strcmp(char *s1, char *s2);
-int					atoi_push_swap(char *s, int *error);
+int					fill_inputs(int ac, char *av[], t_data *data);
+int					count_all_numbers(int ac, char *av[], int index);
 char				**ft_split(char *s, int c);
 size_t				wordscounter(char *s, int c);
-int					count_all_numbers(int ac, char *av[], int index);
-int					fill_inputs(int ac, char *av[], t_data *data);
-void				free_split(char **tab);
 int					parse_split(char **split, t_data *data, int *k);
+void				free_split(char **tab);
+int					atoi_push_swap(char *s, int *error);
 int					checkduplicatevalues(t_data *data);
-t_struct			*newstruct(int *content);
-void				ft_lstadd_back(t_struct **lst, t_struct *new);
 int					fill_struct_a(t_data *data, t_struct **struct_a);
 void				sa(t_struct **head);
 void				sb(t_struct **head);
@@ -58,6 +55,10 @@ void				rra(t_struct **head);
 void				rrb(t_struct **head);
 double				disorder(t_data *data);
 void				simple(t_struct **a, t_struct **b);
-void				medium(t_struct **a, t_struct **b);
+void				medium(t_struct *a, t_struct *b, t_data *data);
+int					struct_size(t_struct *a);
+void				print_operations(char *operation);
+void				put_runk(t_struct *a);
+int					calculatechunks_size(t_data *data);
 
 #endif

@@ -13,13 +13,13 @@
 #include "push_swap.h"
 #include <stdio.h>
 
-void	handle_error(void)
+static void	handle_error(void)
 {
 	write(2, "Error\n", 6);
 	exit(1);
 }
 
-void	initialized_data(t_data *data)
+static void	initialized_data(t_data *data)
 {
 	data->strategy = 0;
 	data->bench = 0;
@@ -27,14 +27,6 @@ void	initialized_data(t_data *data)
 	data->inputs = NULL;
 	data->size = 0;
 }
-
-// ./push_swap
-// ./push_swap --simple --bench
-
-// ./push_swap --simple --medium
-//.push_swap --bench --bench --simple
-//.push_swap 4 24 62 1 --simple
-// .push_swap 4 24 62 1 --bench
 
 int	main(int ac, char *av[])
 {
@@ -45,6 +37,7 @@ int	main(int ac, char *av[])
 	int			returnfill;
 	int			returncheck;
 	int			return_struct_a;
+	
 
 	if (av[1] == NULL)
 		return (0);
@@ -60,22 +53,20 @@ int	main(int ac, char *av[])
 		handle_error();
 	struct_a = NULL;
 	return_struct_a = fill_struct_a(&data, &struct_a);
+	put_runk(struct_a);
 	if (return_struct_a == 1)
 	{
 		free(data.inputs);
 		handle_error();
 	}
 	struct_b = NULL;
-	medium(&struct_a, &struct_b);
-	while (struct_a)
-	{
-		printf("a == %d\n", *(struct_a->content));
-		struct_a = struct_a->next;
-	}
-	while (struct_b)
-	{
-		printf("b == %d\n", *(struct_b->content));
-		struct_b = struct_b->next;
-	}
+	medium(struct_a, struct_b, &data);
+	// while (struct_a)
+	// {
+	// 	printf("%d\n", struct_a->rank);
+	// 	struct_a = struct_a->next;
+	// }
+	// sqrt = calculatechunks_size(&data);
+	// printf("SQRT = %d\n", sqrt);
 	return (0);
 }
